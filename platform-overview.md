@@ -1,15 +1,15 @@
 ---
 title: "DistDB Platform Overview: Unified OLTP/OLAP Design, Replication, Security, and Forward Direction"
 author:
-	- "Samuel Colak"
+  - "Samuel Colak"
 date: "2026-07-17"
 keywords:
-	- DistDB
-	- OLTP
-	- OLAP
-	- Replication
-	- Security
-	- Distributed Systems
+  - DistDB
+  - OLTP
+  - OLAP
+  - Replication
+  - Security
+  - Distributed Systems
 geometry: margin=1in
 fontsize: 11pt
 colorlinks: true
