@@ -84,6 +84,8 @@ Grouped mutation visibility is governed by explicit markers (`WriteBegin`, `Writ
 2. aborted grouped writes are excluded from live reconstruction,
 3. replay and runtime visibility share one contract.
 
+This mechanism should be interpreted precisely: WAL ordering and write-group gating provide durable mutation ordering and visibility control, but concurrent-writer correctness also depends on isolation checks, conflict detection, and lock/state coordination in the execution path.
+
 ### 4.3 Replay as a platform primitive
 
 Startup and import paths reconstruct platform state by replaying durable history and rebuilding runtime structures. This replay-centric model is reused for ordinary recovery and for replicated convergence, reducing the number of independent correctness models operators must trust.
@@ -345,7 +347,8 @@ As expected in Developer Alpha, DistDB also presents bounded constraints when co
 1. some replication phases are architecturally established but intentionally conservative in transfer depth,
 2. analytical acceleration strategy is correct-by-derivation first, optimization breadth second,
 3. compatibility modes remain available for staged deployments,
-4. SQL coverage is substantial but explicitly not full dialect parity.
+4. SQL coverage is substantial but explicitly not full dialect parity,
+5. consistency/isolation guarantees and concurrent-writer behavior need broader publication and stress validation (including partition and contention scenarios).
 
 These are not contradictions; they are explicit sequencing decisions in how platform maturity is being built.
 
@@ -363,7 +366,8 @@ A coherent forward path for DistDB should preserve existing architectural streng
 
 1. deepen data-snapshot transfer mechanics for large bootstrap scenarios,
 2. augment periodic catch-up with adaptive event or hint-driven synchronization,
-3. expose richer per-stream convergence visibility for operators.
+3. expose richer per-stream convergence visibility for operators,
+4. publish and continuously execute a failure/partition and concurrent-writer validation matrix.
 
 ### 11.3 Security evolution
 
