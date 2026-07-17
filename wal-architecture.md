@@ -1,4 +1,3 @@
-
 ---
 title: "WAL Architecture in DistDB: Design, Correctness, and Operational Trade-offs"
 author:
