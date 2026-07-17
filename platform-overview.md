@@ -246,6 +246,85 @@ An open-source-oriented approach, including DistDB's current architecture direct
 
 The trade-off is clear: affordability via open-source control typically exchanges managed-service convenience for internal ownership of operations, reliability engineering, and performance optimization. Therefore, DistDB's economic argument should be read as a control-plus-coherence model rather than as a universal lowest-cost claim.
 
+### 9.7 Quadrant-style positioning proxy (research use)
+
+It is feasible to construct a quadrant-style comparative view from the criteria in this paper. However, this should be treated as an independent research artifact, not as an official Gartner Magic Quadrant assessment.
+
+For analytical relevance in this context, the two axes can be defined as:
+
+1. Horizontal axis: architectural coherence and portability (left = fragmented or tightly coupled ecosystems, right = coherent and portable design).
+2. Vertical axis: enterprise execution maturity (bottom = emerging operational maturity, top = highly mature operational depth and ecosystem support).
+
+Using those axes, current offering families can be interpreted as follows:
+
+1. Upper-left tendency: mature managed analytical ecosystems with strong execution depth but higher proprietary coupling.
+2. Upper-center to upper-right tendency: mature platforms that combine strong operations with varying degrees of openness/portability.
+3. Lower-right tendency: open, coherent, and portable emerging platforms with strong architectural direction but earlier-stage execution maturity.
+
+Under this paper's evidence base, DistDB is best placed in the lower-right trajectory region: high architectural coherence and portability direction, with execution maturity still developing relative to long-established enterprise leaders.
+
+This placement should be interpreted as directional and revisable as platform maturity, benchmark evidence, and production-scale operational data expand.
+
+### 9.7.1 Visual quadrant map
+
+```mermaid
+quadrantChart
+  title Enterprise Database Positioning Proxy (Research View)
+  x-axis Fragmented / Coupled --> Coherent / Portable
+  y-axis Emerging Execution Maturity --> High Execution Maturity
+  quadrant-1 Mature but More Coupled
+  quadrant-2 Mature and More Portable
+  quadrant-3 Emerging and More Coupled
+  quadrant-4 Emerging but Coherent
+  "Managed analytical ecosystems": [0.30, 0.86]
+  "Coordinated distributed SQL": [0.66, 0.84]
+  "Warehouse / lakehouse stacks": [0.46, 0.79]
+  "OLAP-specialized engines": [0.60, 0.72]
+  "DistDB (current trajectory)": [0.82, 0.38]
+```
+
+Coordinates are illustrative and derived from the qualitative criteria used in this paper; they are intended for comparative interpretation, not as absolute rankings.
+
+### 9.7.2 Criteria score profile (radar-style proxy)
+
+```mermaid
+xychart-beta
+  title "Comparative Criteria Profile (0-10)"
+  x-axis ["OLTP/OLAP Integration","Replication Semantics","Multi-server Model","Security Layering","Usability/Operations","Portability/Openness"]
+  y-axis "Score" 0 --> 10
+  line [8.5, 7.5, 7.0, 7.0, 6.0, 8.5]
+```
+
+Scoring reflects the current DistDB trajectory based on the criteria in Section 2 and is intended for directional comparison; it is not a benchmark-derived or vendor-certified rating.
+
+### 9.7.3 Scoring rubric (0-10)
+
+The following rubric defines how each criterion score should be assigned for repeatable updates.
+
+1. `0-3`: minimal capability, highly experimental, or largely externalized to other systems.
+2. `4-5`: partial capability with clear gaps in correctness, coverage, or operations.
+3. `6-7`: solid first-pass capability with known maturity limits.
+4. `8-9`: strong capability with broad operational confidence and ecosystem readiness.
+5. `10`: category-leading maturity with strong portability, operational depth, and evidence at scale.
+
+Use the anchor table below when assigning criterion-specific values.
+
+| Criterion | Score 4 anchor | Score 6 anchor | Score 8 anchor | Score 10 anchor |
+| --- | --- | --- | --- | --- |
+| OLTP/OLAP integration | OLAP mostly externalized; weak semantic alignment | OLAP integrated for core use cases; some manual refresh/rebuild boundaries | Strong unified semantics with durable definitions and predictable freshness behavior | Near-seamless transactional-analytical model with mature optimization at scale |
+| Replication semantics | Basic replication flow with notable correctness/visibility caveats | Reliable first-pass convergence model with bounded edge-case complexity | Mature convergence semantics with strong recovery and observability tooling | Proven, large-scale, low-drift replication with deep operational automation |
+| Multi-server model | Membership/trust model exists but with limited operational sophistication | Clear cluster boundary and synchronization phases with known maturity limits | Robust multi-server operation with strong failure handling and lifecycle tooling | Highly mature multi-region orchestration and autonomous recovery capabilities |
+| Security layering | Core controls present but incomplete transport/authorization integration | Layered controls implemented with conservative policy boundaries | Strong transport, authorization durability, and operational security controls | Comprehensive, deeply integrated security posture with advanced governance at scale |
+| Usability/operations | Core workflows available but operator friction is high | Predictable workflows and deterministic errors; observability still developing | Strong operator UX, diagnostics, and runbook maturity | Best-in-class operational simplicity, automation, and support ecosystem |
+| Portability/openness | Significant dependence on proprietary/runtime-specific constraints | Moderate portability with some ecosystem coupling | Strong portability and open operational control surfaces | High portability with low migration friction and broad ecosystem interoperability |
+
+Scoring process guidance:
+
+1. assign a provisional score per criterion using the nearest anchor,
+2. adjust by +/-1 only when supported by explicit implementation evidence,
+3. document any score changes with the release date and rationale,
+4. avoid cross-vendor normalization claims unless benchmark methodology is published.
+
 ## 10. Comparative Position Summary
 
 ### 10.1 Where DistDB is currently differentiated
