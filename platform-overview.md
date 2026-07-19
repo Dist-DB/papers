@@ -22,6 +22,12 @@ urlcolor: blue
 DistDB (https://www.distdb.com)  
 Samuel Colak (sam@distdb.com)
 
+## Change Table
+
+| Date | Version | Scope | Summary |
+| --- | --- | --- | --- |
+| 2026-07-19 | v0.2-beta-ready | Positioning and maturity language | Updated maturity positioning language from alpha-oriented framing to beta-ready-within-declared-scope framing while preserving technical architecture content. |
+
 ## Abstract
 
 This paper presents a platform-level research overview of DistDB as currently implemented across `serverlib`, `server`, and `peerlib`. DistDB is designed as a WAL-first distributed SQL system that combines transactional mutation handling, catalog-centric schema durability, affinity-scoped multi-node replication, and memory-resident analytical views derived from committed row state. Rather than splitting operational and analytical concerns into separate persistence engines, DistDB treats OLAP state as a derived runtime structure and keeps durability anchored to one canonical mutation history. To avoid product-centric framing, the paper evaluates DistDB against established enterprise database offering patterns using explicit criteria: OLTP/OLAP integration, replication semantics, multi-server operating model, security posture, and usability characteristics. It concludes with trade-offs and forward platform directions.
@@ -35,7 +41,7 @@ Most modern data platforms force teams to choose among competing priorities:
 3. operational usability versus security hardening,
 4. broad SQL compatibility versus implementation clarity.
 
-DistDB approaches this tension by prioritizing architectural coherence over feature accumulation. The system is currently in Developer Alpha, and its design center is clear:
+DistDB approaches this tension by prioritizing architectural coherence over feature accumulation. The system is currently Beta Ready within declared scope, and its design center is clear:
 
 1. one durable mutation model centered on WAL,
 2. explicit separation between reusable behavior (`serverlib`) and runtime orchestration (`server`),
@@ -342,7 +348,7 @@ Under the criteria above, DistDB's current platform demonstrates clear different
 
 ### 10.2 Current constraints in enterprise comparison context
 
-As expected in Developer Alpha, DistDB also presents bounded constraints when compared with mature enterprise offerings:
+Within the current beta-ready declared scope, DistDB also presents bounded constraints when compared with mature enterprise offerings:
 
 1. some replication phases are architecturally established but intentionally conservative in transfer depth,
 2. analytical acceleration strategy is correct-by-derivation first, optimization breadth second,

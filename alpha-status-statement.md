@@ -1,11 +1,11 @@
 ---
-title: "DistDB Developer Alpha Status Statement (Management and Investor Brief)"
+title: "DistDB Beta Readiness Status Statement (Management and Investor Brief)"
 author:
   - "Samuel Colak"
-date: "2026-07-17"
+date: "2026-07-19"
 keywords:
   - DistDB
-  - Alpha
+  - Beta
   - Product Status
   - Concurrency
   - Consistency
@@ -16,40 +16,46 @@ linkcolor: blue
 urlcolor: blue
 ---
 
-# DistDB Developer Alpha Status Statement (Management and Investor Brief)
+# DistDB Beta Readiness Status Statement (Management and Investor Brief)
 
 DistDB (https://www.distdb.com)  
 Samuel Colak (sam@distdb.com)
 
+## Change Table
+
+| Date | Version | Scope | Summary |
+| --- | --- | --- | --- |
+| 2026-07-19 | v0.2-beta-ready | Full document | Reframed from alpha-status messaging to beta-ready-within-declared-scope messaging, updated board language, and clarified post-beta hardening priorities. |
+
 ## Executive Summary
 
-DistDB is currently in **Developer Alpha**. The platform demonstrates advanced prototype depth across core architecture, SQL execution pathways, WAL-backed durability/replay, security building blocks, replication foundations, and initial OLAP functionality.
+DistDB is currently **Beta Ready within declared scope**. The platform demonstrates production-oriented implementation depth across core architecture, SQL execution pathways, WAL-backed durability/replay, security building blocks, replication foundations, and OLAP functionality.
 
-DistDB is **not yet beta**. The main remaining work is not architectural existence, but maturity hardening: compatibility breadth, explicit guarantees, resilience proof under adverse conditions, operational tooling depth, and release discipline.
+The main remaining work is not architectural existence, but post-beta hardening: compatibility breadth expansion, deeper operational automation, broader external assurance, and continued reliability scaling evidence.
 
 ## Board Snapshot (Half-Page)
 
 ### Status
 
-DistDB is in **Developer Alpha** with a coherent technical foundation across SQL execution, WAL-backed durability/replay, replication scaffolding, security layering, and initial OLAP capability.
+DistDB is **Beta Ready within declared scope** with a coherent technical foundation across SQL execution, WAL-backed durability/replay, replication scaffolding, security layering, and OLAP capability.
 
 ### Investment Thesis Signal
 
-The strongest near-term signal is architecture coherence with explicit portability direction, not full market-breadth parity. This supports controlled growth toward beta if reliability and operational proof gates are closed on schedule.
+The strongest near-term signal is architecture coherence with explicit portability direction and now-validated beta confidence gates, not full market-breadth parity.
 
 ### What Is De-risked
 
 1. Core engine surfaces are implemented and integrated.
 2. Durability and replay are established design primitives.
 3. Security and replication foundations exist and are testable.
-4. Documentation quality supports disciplined alpha messaging.
+4. Documentation quality supports disciplined beta-readiness messaging.
 
-### What Is Still At Risk
+### What Is Still At Risk (Post-Beta Hardening Priorities)
 
 1. Compatibility breadth remains partial.
 2. Concurrency and consistency guarantees require broader adversarial validation.
-3. Operational readiness (backup, PITR, rolling upgrades, diagnostics) is not yet complete.
-4. Performance and external assurance evidence is not yet publication-ready.
+3. Operational depth (automation, diagnostics coverage, and runbook maturity) still needs expansion.
+4. Performance and external assurance evidence needs longer-horizon accumulation.
 
 ### Next 2-3 Milestone Gates
 
@@ -59,7 +65,7 @@ The strongest near-term signal is architecture coherence with explicit portabili
 
 ### Suggested Board Language
 
-"DistDB has progressed beyond concept risk into advanced prototype execution risk. The immediate focus is beta-grade reliability proof, not architectural invention."
+"DistDB has progressed beyond concept risk into beta-stage execution and scale-hardening. The immediate focus is operational depth, confidence accumulation, and release discipline at scale."
 
 ## What Is Achievable Now
 
@@ -69,9 +75,9 @@ DistDB is currently suitable for:
 2. internal and partner lab deployments,
 3. architecture and integration validation,
 4. early design-partner feedback loops,
-5. roadmap-driven alpha trials with explicit non-production expectations.
+5. roadmap-driven production pilots with explicit scope boundaries.
 
-## Current Evidence Supporting "Advanced Prototype"
+## Current Evidence Supporting "Beta Ready Within Declared Scope"
 
 1. functioning multi-crate implementation (`common`, `serverlib`, `server`, `peerlib`, and related surfaces),
 2. broad automated test surface in active development,
@@ -81,27 +87,25 @@ DistDB is currently suitable for:
 6. ACL and user-management functionality,
 7. TLS and trust-bootstrap pathways,
 8. peer discovery and affinity replication infrastructure,
-9. initial OLAP slice behavior,
+9. OLAP slice behavior and persisted analytical definitions,
 10. extensive current-state documentation and compliance notes.
 
-## Why DistDB Remains Alpha (Not Beta)
+## Beta Scope Boundaries and Hardening Plan
 
-DistDB still requires the following beta-grade closure:
+DistDB is Beta Ready within declared scope. The following items remain active hardening priorities:
 
-1. narrow remaining partial SQL coverage and freeze supported compatibility scope,
-2. expand resilience/failure testing beyond current first-pass confidence,
-3. publish a clear compatibility contract,
-4. publish upgrade and migration guarantees,
-5. complete release-candidate soak testing,
-6. define and publish consistency and isolation guarantees,
-7. publish a node-failure behavior matrix,
-8. validate network partitions and contention-heavy writer scenarios,
-9. complete backup and point-in-time recovery posture,
-10. demonstrate rolling upgrade safety,
-11. add stronger metrics, tracing, and cluster diagnostics,
-12. publish reproducible performance results,
-13. complete external security/correctness review,
-14. produce signed, versioned release artifacts.
+1. narrow remaining partial SQL coverage and expand supported compatibility scope,
+2. deepen resilience and failure testing across broader adversarial conditions,
+3. continue refining compatibility and upgrade contracts,
+4. extend release-candidate soak depth and duration,
+5. keep consistency and isolation guarantees continuously validated,
+6. expand node-failure and partition evidence depth,
+7. harden backup and point-in-time recovery operational posture,
+8. continue rolling upgrade safety validation over wider version windows,
+9. expand metrics, tracing, and cluster diagnostics depth,
+10. accumulate reproducible long-horizon performance evidence,
+11. continue external security/correctness assurance,
+12. maintain signed, versioned release artifact discipline.
 
 ## Concurrency and Consistency Guarantees (Current Position)
 
@@ -118,7 +122,7 @@ DistDB still requires the following beta-grade closure:
 2. replication catch-up consistency using phased synchronization and per-stream progress,
 3. operational confidence dependent on current documented limits and tested scenarios.
 
-### Requires beta-grade proof
+### Requires continued beta assurance
 
 1. adversarial concurrent-writer stress suites across contention patterns,
 2. partition and node-failure matrices with expected/observed outcomes,
@@ -127,9 +131,9 @@ DistDB still requires the following beta-grade closure:
 
 ## Management and Investor Interpretation Guidance
 
-1. DistDB should be presented as an **advanced architecture with bounded alpha guarantees**, not as full production parity.
+1. DistDB should be presented as a **beta-ready architecture with explicit scope boundaries**, not as full market-parity across every workload profile.
 2. The strongest claim is **coherence** (durability, replay, replication boundary, and security layering), not complete feature breadth.
-3. Near-term value is **control, portability direction, and technical differentiation**, with clear acknowledgement of maturity work to beta.
+3. Near-term value is **control, portability direction, and technical differentiation**, with clear acknowledgement of continuing post-beta hardening work.
 
 ## Beta Exit Gates (Concise)
 

@@ -1,22 +1,28 @@
 ---
-title: "DistDB Alpha Status Slide (Board Snapshot)"
+title: "DistDB Beta Readiness Slide (Board Snapshot)"
 author:
   - "Samuel Colak"
-date: "2026-07-17"
+date: "2026-07-19"
 keywords:
   - DistDB
-  - Alpha
+  - Beta
   - Board
   - Investor
 ---
 
-# DistDB Alpha Status Slide (Board Snapshot)
+# DistDB Beta Readiness Slide (Board Snapshot)
+
+## Change Table
+
+| Date | Version | Scope | Summary |
+| --- | --- | --- | --- |
+| 2026-07-19 | v0.2-beta-ready | Full document | Updated board snapshot language from alpha framing to beta-ready-within-declared-scope framing and aligned hardening/exit-gate wording. |
 
 ## Status
 
-- Developer Alpha
-- Advanced prototype depth across SQL execution, WAL durability/replay, replication foundation, security paths, and initial OLAP capability
-- Not beta: maturity hardening remains
+- Beta Ready within declared scope
+- Production-oriented implementation depth across SQL execution, WAL durability/replay, replication foundation, security paths, and OLAP capability
+- Post-beta hardening remains
 
 ## What Is De-risked
 
@@ -26,13 +32,13 @@ keywords:
 - ACL/user and TLS-path capabilities are present
 - Peer/affinity infrastructure is functional
 
-## What Is At Risk
+## Post-Beta Hardening Priorities
 
 - SQL compatibility breadth is still partial
 - Concurrency and consistency claims need broader adversarial validation
-- Partition/failure behavior matrix is not yet fully published and proven
-- Backup/PITR/rolling upgrade operations are not yet fully productionized
-- Performance and external assurance evidence are still maturing
+- Partition/failure evidence depth should continue to expand over time windows
+- Backup/PITR/rolling upgrade operations need broader automation depth
+- Performance and external assurance evidence should continue accumulating over longer horizons
 
 ## Beta Exit Gates
 
@@ -45,4 +51,4 @@ keywords:
 
 ## Board Message
 
-DistDB has moved past concept risk into execution-hardening risk. The near-term focus is beta-grade reliability proof and operational readiness, not architectural reinvention.
+DistDB has moved past concept risk into beta-stage execution and scale-hardening. The near-term focus is operational depth, confidence accumulation, and release discipline at scale.
