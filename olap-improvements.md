@@ -238,7 +238,7 @@ This boundary keeps affinity replication simpler and more predictable:
 
 ### 9.1 Ephemeral WAL stream precedent
 
-DistDB already distinguishes between durable and ephemeral WAL stream modes. Ephemeral streams remain memory-only and are suitable for temporary or non-persistent runtime state. The platform also supports scoped ephemeral tables whose WAL streams are explicitly marked `Ephemeral` and later removed.
+DistDB already distinguishes between durable and ephemeral WAL stream modes. Ephemeral streams remain memory-only and are suitable for temporary or non-persistent runtime state. The platform also supports scoped ephemeral tables whose lifecycle now performs full teardown at release time (catalog table drop plus associated ephemeral stream cleanup).
 
 This is architecturally relevant to OLAP even where the current OLAP query path does not yet persist or route through such objects. It demonstrates a broader system principle:
 

@@ -26,6 +26,7 @@ Samuel Colak (sam@distdb.com)
 
 | Date | Version | Scope | Summary |
 | --- | --- | --- | --- |
+| 2026-08-01 | v0.3-beta-consistency-pass | Maturity wording and references | Removed remaining alpha-stage phrasing, aligned maturity language with beta-stage hardening, and added index-structure design reference. |
 | 2026-07-19 | v0.2-beta-ready | Positioning and maturity language | Updated maturity positioning language from alpha-oriented framing to beta-ready-within-declared-scope framing while preserving technical architecture content. |
 
 ## Abstract
@@ -129,7 +130,7 @@ DistDB separates peer discovery from replication trust. Swarm visibility helps f
 
 ### 6.2 Phase-oriented synchronization
 
-The replication path uses explicit processor states and synchronization phases, including control-plane, schema-catalog, snapshot, and WAL catch-up steps. Even where phases are conservative in current alpha implementation, the phased contract clarifies ordering requirements and operational failure handling.
+The replication path uses explicit processor states and synchronization phases, including control-plane, schema-catalog, snapshot, and WAL catch-up steps. Even where phases are conservative in the current beta-stage implementation, the phased contract clarifies ordering requirements and operational failure handling.
 
 ### 6.3 Stream-aware incremental catch-up
 
@@ -174,7 +175,7 @@ DistDB's usability philosophy is visible in several implementation decisions:
 3. deterministic failure and rejection paths for unsupported/partial features,
 4. documentation that distinguishes current behavior from planned expansion.
 
-This posture improves operator predictability, especially in alpha maturity stages, because users can reason about the system's accepted and rejected paths without relying on undocumented fallback behavior.
+This posture improves operator predictability, especially during beta-stage hardening, because users can reason about the system's accepted and rejected paths without relying on undocumented fallback behavior.
 
 ## 9. Comparative Analysis Across Enterprise Offerings
 
@@ -200,7 +201,7 @@ DistDB should be read relative to these families, not as a direct one-to-one rep
 | Multi-server trust and scope | Cluster boundary usually deployment-defined | Cluster membership tightly managed by system control plane | Platform/service boundary managed outside transactional engine | Often workload/domain scoped rather than full transactional cluster semantics | Discovery separated from trust; affinity defines who may replicate state |
 | Security layering | Mature transport/auth patterns, typically operationally integrated | Strong transport and identity controls, often with centralized policy tooling | Security often split across ingest, storage, query, and governance layers | Strong analytical access controls; transactional auth model may be separate | Layered transport/bootstrap/authorization with WAL-durable ACL and credential state |
 | Usability and operability | Broad ecosystem maturity; operational playbooks are well established | Strong automation with non-trivial operational abstraction cost | Powerful analytics operations with significant pipeline/governance overhead | High analytical ergonomics for target use cases | Explicit state machines, deterministic failure surfaces, and documented compatibility boundaries |
-| Primary trade-off profile | Simplicity and familiarity versus scale/consistency boundaries | Consistency and global semantics versus operational and architectural complexity | Analytical scale and flexibility versus freshness and dual-system complexity | Peak analytics specialization versus unified transactional-analytical behavior | Coherent unified durability/derivation model versus alpha-stage breadth and optimization depth |
+| Primary trade-off profile | Simplicity and familiarity versus scale/consistency boundaries | Consistency and global semantics versus operational and architectural complexity | Analytical scale and flexibility versus freshness and dual-system complexity | Peak analytics specialization versus unified transactional-analytical behavior | Coherent unified durability/derivation model versus beta-stage breadth and optimization depth |
 
 ### 9.1.2 Findings from the matrix
 
@@ -391,7 +392,7 @@ A coherent forward path for DistDB should preserve existing architectural streng
 
 DistDB's platform direction is defined by one central principle: durable truth should be singular, replayable, and shared across operational and distributed concerns. Around that principle, the platform integrates OLTP mutation correctness, OLAP derivation, affinity-scoped replication, and layered security in a way that is technically coherent and operationally transparent.
 
-The current design surface remains intentionally bounded, as appropriate for alpha maturity. In comparative enterprise terms, DistDB is best interpreted as a unified architecture with strong durability/derivation coherence and explicit replication/security boundaries, while still expanding depth in optimization breadth, delegated controls, and large-scale operational automation.
+The current design surface remains intentionally bounded, as appropriate for beta-stage hardening. In comparative enterprise terms, DistDB is best interpreted as a unified architecture with strong durability/derivation coherence and explicit replication/security boundaries, while still expanding depth in optimization breadth, delegated controls, and large-scale operational automation.
 
 This position is meaningful because it is justified by implementation behavior rather than branding claims.
 
@@ -411,3 +412,5 @@ This position is meaningful because it is justified by implementation behavior r
 12. WAL transaction kinds and write-group handling: `serverlib/src/engine/database/transaction/kind.rs`, `server/src/core/mappings/query/core/wal_ops.rs`.
 13. Security mutation and replay anchors: `server/src/core/app/control/core.rs`, `server/src/core/app/control/wal.rs`, `server/src/core/app/lifecycle.rs`, `serverlib/src/engine/security.rs`.
 14. SQL compatibility boundary posture: `docs/sql-compliance.md`.
+15. Index structure selection guidance: `docs/indexor-vs-hashmap.md`.
+16. Indexor design and map-comparison deep dive: `papers/indexor-improvements.md`.

@@ -1,8 +1,8 @@
 ---
-title: "DistDB Beta Readiness Slide (Board Snapshot)"
+title: "DistDB Current Status Slide (Board Snapshot)"
 author:
   - "Samuel Colak"
-date: "2026-07-19"
+date: "2026-08-01"
 keywords:
   - DistDB
   - Beta
@@ -10,19 +10,27 @@ keywords:
   - Investor
 ---
 
-# DistDB Beta Readiness Slide (Board Snapshot)
+# DistDB Current Status Slide (Board Snapshot)
 
 ## Change Table
 
 | Date | Version | Scope | Summary |
 | --- | --- | --- | --- |
+| 2026-08-01 | v0.3-current-iteration | Full document | Renamed from alpha-era filename to current-status slide and updated wording to reflect current iteration priorities and deliverables. |
 | 2026-07-19 | v0.2-beta-ready | Full document | Updated board snapshot language from alpha framing to beta-ready-within-declared-scope framing and aligned hardening/exit-gate wording. |
 
-## Status
+## Current Iteration Status
 
 - Beta Ready within declared scope
 - Production-oriented implementation depth across SQL execution, WAL durability/replay, replication foundation, security paths, and OLAP capability
 - Post-beta hardening remains
+
+## Current Iteration Highlights
+
+- WAL hydration and runtime-index cold-path behavior were hardened for better first-call responsiveness
+- Coverage and regression-fix loops were completed across serverlib and server-facing paths
+- Scoped temporary-resource cleanup semantics were tightened to full teardown behavior
+- Documentation set was expanded with index-structure guidance and an indexor-focused deep-dive paper
 
 ## What Is De-risked
 
