@@ -162,7 +162,7 @@ DistDB presents a positive but candid posture:
 1. transport and bootstrap paths are integrated and explicit,
 2. authorization is typed and enforced with request/object scope,
 3. administrative mutation paths remain intentionally conservative,
-4. optional compatibility modes still permit plaintext fallback when configured.
+4. runtime transport is TLS-required and does not permit plaintext fallback.
 
 The platform therefore has a coherent security foundation while retaining clear hardening opportunities for future iterations.
 

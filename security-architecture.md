@@ -1,5 +1,5 @@
 ---
-title: "Security Architecture in DistDB: Transport, Authorization, and Durable Policy State"
+title: "Security Architecture in DistDB: Runtime/Data Plane, Trust Plane, and Durable Policy State"
 author:
   - "Samuel Colak"
 date: "2026-07-15"
@@ -16,14 +16,14 @@ linkcolor: blue
 urlcolor: blue
 ---
 
-# Security Architecture in DistDB: Transport, Authorization, and Durable Policy State
+# Security Architecture in DistDB: Runtime/Data Plane, Trust Plane, and Durable Policy State
 
 DistDB (https://www.distdb.com)  
 Samuel Colak (sam@distdb.com)
 
 ## Abstract
 
-This paper presents the current security architecture in DistDB, focusing on transport protection, trust bootstrap, connector session establishment, SQL authorization, WAL-durable security state, and optional encryption at rest for row payloads. DistDB does not yet position itself as a full end-to-end zero-trust policy platform. Instead, the implemented design concentrates on the parts of security most critical to a distributed database service: peer and client transport hardening, practical certificate enrollment, durable replay of authorization state, and controlled protection of persisted row payloads. The paper explains how `server` and `serverlib` divide these responsibilities, how security state is encoded into the same replay model used by the rest of the platform, and where the current model remains intentionally conservative.
+This paper presents the current security architecture in DistDB, focusing on transport protection, trust bootstrap, connector session establishment, SQL authorization, WAL-durable security state, and optional encryption at rest for row payloads. DistDB does not yet position itself as a full end-to-end zero-trust policy platform. Instead, the implemented design concentrates on the parts of security most critical to a distributed database service: peer and client transport hardening, practical certificate enrollment, durable replay of authorization state, and controlled protection of persisted row payloads. The paper explains the explicit split between runtime/data-plane enforcement (`server`, `peerlib`, `connector`) and trust-plane certificate issuance (`tlsserver`), how security state is encoded into the same replay model used by the rest of the platform, and where the current model remains intentionally conservative.
 
 ## 1. Introduction
 
@@ -39,25 +39,20 @@ The architecture therefore emphasizes layered security rather than a single univ
 
 ## 2. Security Scope and Layering
 
-DistDB’s current security model spans three main layers:
+DistDB’s current security model spans four main layers:
 
-1. transport security in `server`,
-2. certificate and cryptographic helper infrastructure in `serverlib`,
-3. authorization, credential, and encryption state integrated with catalog and WAL behavior.
+1. runtime transport enforcement in `server`,
+2. connector transport/session behavior in `peerlib`/`connector`/`console`,
+3. trust-plane issuance boundary in standalone `tlsserver`,
+4. authorization, credential, and encryption state integrated with catalog and WAL behavior in `serverlib`.
 
-This division is deliberate. `server` owns negotiation, session establishment, and connector/peer control flow. `serverlib` owns reusable security primitives such as privilege modeling, credential encoding, TLS enrollment helpers, and row-payload encryption logic.
+This division is deliberate. Runtime services own negotiation, session establishment, and connector/peer control flow, while `tlsserver` owns certificate signing policy and issuer key custody. `serverlib` owns reusable security primitives such as privilege modeling, credential encoding, TLS enrollment helpers, and row-payload encryption logic.
 
 ## 3. Transport Security Model
 
-### 3.1 TLS operating modes
+### 3.1 TLS operating policy
 
-DistDB supports three transport modes:
-
-1. `off`,
-2. `optional`,
-3. `required`.
-
-This policy applies to inbound and outbound behavior with different operational consequences. When TLS is required, protected paths must complete a TLS handshake. When TLS is optional, the runtime attempts TLS where configured but may fall back to plaintext if policy allows it. This is an explicit compatibility mode, not the hardened steady-state target.
+DistDB runtime transport policy is TLS-required for server, peer, and connector paths. Runtime `tls=` mode overrides are rejected, and protected paths do not fall back to plaintext.
 
 ### 3.2 Outbound peer behavior
 
@@ -66,7 +61,7 @@ Outbound service requests are sent through a transport layer that can establish 
 1. a plaintext TCP stream, or
 2. a rustls-backed TLS stream.
 
-Server name derivation is based on the dial target. In optional mode, failed TLS handshake attempts can fall back to plaintext. In required mode, missing client configuration or handshake failure is terminal for that outbound attempt.
+Server name derivation is based on the dial target. In runtime execution, missing TLS client configuration or handshake failure is terminal for that outbound attempt.
 
 ### 3.3 Why transport is a separate layer
 
@@ -87,11 +82,23 @@ Private key ownership remains local to the requesting node.
 
 ### 4.2 Node-local CA-root boundary
 
-CSR signing depends on local CA material being present. This means DistDB distinguishes between nodes that can issue certificates and nodes that can only request them. The result is a lightweight issuer boundary suitable for distributed deployments without forcing a full external PKI before the system can operate.
+CSR signing depends on CA material being present in the issuer process. DistDB therefore distinguishes nodes that can issue certificates from nodes that can only request them. In the current architecture, `tlsserver` is the intended issuer boundary and runtime server nodes are certificate consumers by default. This gives a lightweight operational PKI boundary suitable for distributed deployments without forcing a full external PKI before first startup.
 
 ### 4.3 Bootstrap wire path
 
-The connector/peer handling path includes a CA bootstrap frame route that can return CA public material when present. This enables trust discovery before a full higher-level session is established. The design only distributes public CA material, never private keys.
+Trust bootstrap does not rely on ad-hoc P2P CA material distribution. Runtime enrollment is performed through the explicit `tls_server` endpoint, with local CSR generation and signed-certificate return. This keeps trust issuance policy on a dedicated control path and avoids coupling peer discovery transport to certificate authority distribution.
+
+### 4.4 TLS fingerprint semantics for first-connect trust
+
+DistDB also defines a TLS fingerprint bootstrap control for connector first-connect paths. The fingerprint is the SHA-256 digest of an expected certificate identity (or issuer anchor) used as a trust pin when an explicit CA file is not yet provisioned.
+
+This mechanism exists for three reasons:
+
+1. first-connect decisions require deterministic trust input before database session state exists,
+2. open-source deployments should avoid opportunistic trust-on-first-use behavior that silently accepts unknown peers,
+3. bootstrap stages are high-risk for MITM and therefore require fail-closed trust pinning until full CA distribution is available.
+
+This should be interpreted as a bootstrap trust boundary, not as a complete replacement for explicit CA lifecycle and rotation governance.
 
 ## 5. Session Establishment and Bootstrap Authentication
 
@@ -206,7 +213,7 @@ The current design offers several immediate strengths:
 
 The implementation also has clear limits:
 
-1. `tls=optional` still permits plaintext fallback,
+1. runtime mode variability is intentionally removed to prevent downgrade and misconfiguration drift,
 2. administrative SQL security mutation is currently root-gated rather than fully delegated by grant chains,
 3. the bootstrap session model is intentionally narrow and should not be mistaken for the final form of a comprehensive identity protocol,
 4. at-rest encryption is database-scoped row-payload protection, not a full platform-wide encryption policy system,
@@ -221,7 +228,7 @@ DistDB deliberately adopts a security model that is integrated with the database
 The current security architecture depends on the following invariants:
 
 1. transport mode policy must be enforced consistently on outbound and inbound paths.
-2. CA bootstrap and enrollment distribute public trust material without exporting private key ownership.
+2. Enrollment keeps private key ownership on the requesting node and uses explicit issuer trust-plane boundaries.
 3. SQL authorization decisions must be derived from catalog ACL and request privilege metadata.
 4. ACL and credential state must survive restart through WAL-backed replay.
 5. encrypted row payloads are only decryptable when the correct database/table/stream context and key version are available.
@@ -248,9 +255,9 @@ The analysis in this paper maps directly to implemented DistDB components in `se
 
 ## References (Code Artifacts)
 
-1. TLS enrollment request generation, CSR signing, CA import, and installation helpers: `serverlib/src/security/tls.rs`.
+1. TLS enrollment request generation, CSR signing, CA import, and installation helpers: `security/src/tls/p2p_tls.rs` and `serverlib/src/security/tls.rs`.
 2. Server TLS runtime configuration: `server/src/core/config.rs`.
-3. Outbound transport TLS enforcement and optional fallback behavior: `server/src/core/control/outbound_transport.rs`.
+3. Outbound transport TLS enforcement and optional fallback behavior: `server/src/core/comms/outbound_transport.rs`.
 4. Connector session bootstrap and challenge handling: `server/src/core/control/session.rs` and `server/src/core/control/connector_handler.rs`.
 5. Privilege enumeration and credential construction/verification: `serverlib/src/engine/security.rs`.
 6. Root-gated `CREATE USER`, `GRANT`, and `REVOKE` handling with session authorization context: `server/src/core/app/control/core.rs`.
